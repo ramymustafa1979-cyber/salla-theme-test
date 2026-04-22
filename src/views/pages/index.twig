@@ -1,0 +1,81 @@
+{#
+| Variable         | Type       | Description                                                         |
+|------------------|------------|---------------------------------------------------------------------|
+| page             | object     |                                                                     |
+| page.title       | string     | *could be html                                                      |
+| page.slug        | string     | ex: "cat.show"                                                      |
+#}
+{% extends "layouts.master" %}
+{% set home_shop_now_link = theme.settings.get('home_shop_now_link') %}
+{% set home_hero_image = theme.settings.get('home_hero_image') %}
+{% block content %}
+    {# Hidden elements for SPA navigation to access asset paths #}
+    <img src="{{ 'images/rose-up.png' | asset }}" alt="" class="hidden" id="spa-rose-up-src">
+    <img src="{{ 'images/rose-down.png' | asset }}" alt="" class="hidden" id="spa-rose-down-src">
+    
+    <div class="bg-header-bg py-8 lg:py-10 min-h-[85vh]">
+        <div class="container relative flex gap-5 flex-col lg:flex-row">
+            <div class="absolute -top-2.5 flex justify-center left-1/2 -translate-x-1/2 lg:hidden z-20 w-full">
+                <img src="{{ 'images/signture.png' | asset }}" class="-rotate-[1deg] w-[340px] h-auto object-contain" alt="Shabbylou Signature">
+            </div>
+            
+            <div class="hidden lg:block bg-[#e8dbd3] py-2 absolute top-[4.5rem] left-0 w-full">
+                <div class="flex items-center gap-4 px-8">
+                    <img src="{{ 'images/rose-up.png' | asset }}" alt="" class="h-12 object-contain">
+                    <p class="font-jellyka-saint text-3xl lg:text-4xl text-center font-medium [word-spacing:0.3em]">Our Pieces Are All Handmade</p>
+                    <img src="{{ 'images/rose-down.png' | asset }}" alt="" class="h-12 object-contain">
+                </div>
+            </div>
+            
+            <div class="flex-1 mt-52 flex-col gap-16 hidden lg:flex">
+                <p class="text-xl font-medium hero-text ltr:indent-10 ltr:pl-6 rtl:pr-6 text-justify">
+                    {% if user.language_code == 'ar' %}
+"بعیدا عن التكنولوجیا التي تحیط بنا، والتي حولتنا الى مخلوقات مسیّرة، حیث المشاعر تتلاشى، والأعمال تلقائیة لا روح فیھا، وكأننا نتحول الى جماد. صُمِّمت مجموعة شابي لو للفنون والحِرف لتضيف الدفء والجمال إلى أجوائنا، وتمنحنا كل ما يبعث الهدوء والراحة في محيطنا. صُنعت هذه الأعمال بحب لتُحَب، من قلبي إلى قلوبكم، لمشاركة قيمة الفن اليدوي وإبراز تميّز التصاميم المعتَّقة."
+                    {% else %}
+                        "Far away of technology perfection that is surrounding us, turning us into inanimate creatures, feelings are getting fade, works are done automatically, gifts are being manufactured not crafted, as if we are turning into plastics. Shabby Lou art and craft collections were designed to add warm, and beauty ambience to our atmosphere, done with love to be loved, from our hearts to your hearts, to share the value of handicraft art, and the distinction of vintage designs."
+                    {% endif %}
+                </p>
+
+                <div class="flex items-center gap-6 xl:gap-10">
+                    <a href="{{ home_shop_now_link ?: '#' }}" aria-label="Shop Now" class="shrink-0">
+                        <img src="{{ 'images/shop_now.png' | asset }}" alt="Hero Section Button" class="h-24 xl:h-32 object-contain">
+                    </a>
+
+                    <img src="{{ 'images/signture.png' | asset }}" class="-rotate-[2deg] w-96 lg:w-100 h-auto object-contain" alt="Shabbylou Signature">
+                </div>
+            </div>
+
+            <div class="flex-1 z-10 mt-8 lg:mt-0">
+                <img src="{{ home_hero_image ?: ('images/hero_banner_mobile.webp' | asset) }}" alt="Hero Section Image" class="w-full h-auto">
+            </div>
+
+            <div class="lg:hidden">
+                <div class="font-monbaiti text-base font-normal text-center px-2">
+                    <p>"SHARING THE VALUE OF</p>
+                    <p class="whitespace-nowrap">HANDICRAFT ART & THE DISTINCTION OF</p>
+                    <p>VINTAGE DESIGNS"</p>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="pt-2.5 md:pt-6 pb-1.5 bg-[#e8dbd3] lg:hidden mt-5">
+            <div class="flex justify-between items-center gap-1 xs:gap-2 container">
+                <img src="{{ 'images/rose-up.png' | asset }}" alt="" class="h-8 object-contain">
+                <p class="font-jellyka-saint text-2xl md:text-3xl text-center [word-spacing:0.3em] font-medium">Our Pieces Are All Handmade</p>
+                <img src="{{ 'images/rose-down.png' | asset }}" alt="" class="h-8 object-contain">
+            </div>
+        </div>
+    </div>
+
+    <footer>
+	<div class="bg-[#F1EBE5]" direction="ltr">
+		<div class="container py-2">
+			<img src="{{ 'images/copyright.png' | asset }}" alt="" class="h-8 md:h-12 object-contain">
+		</div>
+	</div>
+    </footer>
+{% endblock %}
+{% block scripts %}
+    <script defer src="{{ 'home.js' | asset }}"></script>
+{% endblock %}

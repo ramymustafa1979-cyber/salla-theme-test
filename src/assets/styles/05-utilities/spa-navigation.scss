@@ -1,0 +1,575 @@
+/**
+ * SPA Navigation Styles
+ * Smooth animations and transitions for category navigation
+ */
+
+// SPA Category Container
+.spa-category-container {
+  @apply min-h-screen;
+
+  &.hidden {
+    display: none !important;
+  }
+}
+
+// ============================================
+// CATEGORY SWAP ANIMATION (between categories)
+// Smooth content crossfade without full slide
+// ============================================
+
+.spa-swap-out {
+  animation: spaSwapOut 0.3s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+.spa-swap-in {
+  animation: spaSwapIn 0.4s cubic-bezier(0, 0, 0.2, 1) forwards;
+}
+
+@keyframes spaSwapOut {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.98);
+  }
+}
+
+@keyframes spaSwapIn {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+// ============================================
+// SLIDE CURTAIN ANIMATION (Home ↔ Category)
+// Smooth horizontal slide with subtle depth
+// ============================================
+
+.spa-slide-exit {
+  animation: spaSlideExit 0.55s cubic-bezier(0.7, 0, 0.3, 1) forwards;
+  overflow: hidden;
+}
+
+.spa-slide-enter {
+  animation: spaSlideEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  overflow: hidden;
+}
+
+// Going to category: old page exits LEFT (LTR) / RIGHT (RTL)
+@keyframes spaSlideExit {
+  0% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-8%) scale(0.96);
+  }
+}
+
+// New page enters from RIGHT (LTR) / LEFT (RTL)
+@keyframes spaSlideEnter {
+  0% {
+    opacity: 0;
+    transform: translateX(8%) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+// Going back to home: quicker, lighter reverse slide
+.spa-slide-exit-reverse {
+  animation: spaSlideExitReverse 0.35s cubic-bezier(0.4, 0, 1, 1) forwards;
+  overflow: hidden;
+}
+
+.spa-slide-enter-reverse {
+  animation: spaSlideEnterReverse 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  overflow: hidden;
+}
+
+@keyframes spaSlideExitReverse {
+  0% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(8%) scale(0.96);
+  }
+}
+
+@keyframes spaSlideEnterReverse {
+  0% {
+    opacity: 0;
+    transform: translateX(-8%) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+// RTL: mirror slide directions
+[dir='rtl'] {
+  .spa-slide-exit {
+    animation-name: spaSlideExitReverse;
+  }
+  .spa-slide-enter {
+    animation-name: spaSlideEnterReverse;
+  }
+  .spa-slide-exit-reverse {
+    animation-name: spaSlideExit;
+  }
+  .spa-slide-enter-reverse {
+    animation-name: spaSlideEnter;
+  }
+}
+
+// ============================================
+// LEGACY FADE ANIMATIONS (Fallback)
+// ============================================
+
+// Fade animations
+.spa-fade-out {
+  animation: spaFadeOut 0.3s ease-out forwards;
+}
+
+.spa-fade-in {
+  animation: spaFadeIn 0.3s ease-out forwards;
+}
+
+@keyframes spaFadeOut {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes spaFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Slide animations (alternative)
+.spa-slide-out-left {
+  animation: spaSlideOutLeft 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.spa-slide-in-right {
+  animation: spaSlideInRight 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.spa-slide-out-right {
+  animation: spaSlideOutRight 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.spa-slide-in-left {
+  animation: spaSlideInLeft 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes spaSlideOutLeft {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes spaSlideInRight {
+  0% {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes spaSlideOutRight {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
+@keyframes spaSlideInLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+// Scale + Fade animation (modern feel)
+.spa-scale-fade-out {
+  animation: spaScaleFadeOut 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.spa-scale-fade-in {
+  animation: spaScaleFadeIn 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes spaScaleFadeOut {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+@keyframes spaScaleFadeIn {
+  0% {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+// Header Back Button (shows when in SPA category view)
+.spa-header-back-btn {
+  @apply transition-all duration-300;
+
+  &:not(.hidden) {
+    animation: spaHeaderBtnAppear 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  img {
+    @apply opacity-80 transition-opacity duration-200;
+  }
+
+  &:hover img {
+    @apply opacity-100;
+  }
+}
+
+@keyframes spaHeaderBtnAppear {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+// Category Header Animation
+.spa-category-header {
+  animation: spaHeaderSlideIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: 0.05s;
+  opacity: 0;
+}
+
+@keyframes spaHeaderSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+[dir='rtl'] .spa-category-header {
+  animation-name: spaHeaderSlideInRTL;
+}
+
+@keyframes spaHeaderSlideInRTL {
+  0% {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+// Category Description Animation
+.spa-category-description {
+  animation: spaDescSlideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: 0.12s;
+  opacity: 0;
+
+  &.hidden {
+    display: none !important;
+  }
+}
+
+@keyframes spaDescSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Products Container Animation
+.spa-products-wrapper {
+  animation: spaProductsSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: 0.18s;
+  opacity: 0;
+}
+
+@keyframes spaProductsSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Product cards staggered slide-in animation
+.spa-products-container {
+  salla-products-list {
+    .s-products-list-wrapper {
+      .s-product-card-entry {
+        animation: spaProductCardSlide 0.5s cubic-bezier(0.22, 1, 0.36, 1)
+          forwards;
+        opacity: 0;
+
+        @for $i from 1 through 20 {
+          &:nth-child(#{$i}) {
+            animation-delay: #{0.15 + ($i * 0.05)}s;
+          }
+        }
+      }
+    }
+  }
+}
+
+@keyframes spaProductCardSlide {
+  0% {
+    opacity: 0;
+    transform: translateX(20px) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) translateY(0);
+  }
+}
+
+[dir='rtl'] .spa-products-container {
+  salla-products-list {
+    .s-products-list-wrapper {
+      .s-product-card-entry {
+        animation-name: spaProductCardSlideRTL;
+      }
+    }
+  }
+}
+
+@keyframes spaProductCardSlideRTL {
+  0% {
+    opacity: 0;
+    transform: translateX(-20px) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) translateY(0);
+  }
+}
+
+// Loading state
+.spa-loading {
+  @apply flex items-center justify-center min-h-[400px];
+
+  &::after {
+    content: '';
+    @apply w-14 h-14 border-4 border-gray-100 rounded-full;
+    border-top-color: var(--color-primary);
+    animation: spaSpinner 0.9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+}
+
+@keyframes spaSpinner {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+// Active menu state for SPA navigation
+custom-main-menu {
+  .main-menu li[data-spa-active='true'] > a {
+    color: var(--color-primary) !important;
+    position: relative;
+
+    &::after {
+      content: '';
+      @apply absolute bottom-0 left-0 right-0 h-0.5 bg-primary;
+      animation: spaMenuUnderline 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  }
+}
+
+@keyframes spaMenuUnderline {
+  0% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+// Overlay for page transitions - subtle blur overlay
+.spa-transition-overlay {
+  @apply fixed inset-0 z-50 pointer-events-none;
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+
+  &.active {
+    animation: spaOverlayReveal 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+}
+
+@keyframes spaOverlayReveal {
+  0% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+// Empty products styling (consistent with original)
+.spa-category-container {
+  .custom-empty-products-wrapper {
+    @apply grid grid-cols-2 md:grid-cols-4 gap-4 py-8;
+  }
+}
+
+.custom-empty-products-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+}
+
+.custom-empty-products {
+  @apply bg-header-bg;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  aspect-ratio: 4 / 5;
+}
+
+.custom-empty-products__content {
+  @apply text-gray-800;
+  font-family: inherit;
+}
+
+.custom-empty-products__title {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.custom-empty-products__subtitle {
+  font-size: 13px;
+  opacity: 0.9;
+  margin-top: -5px;
+  font-weight: 600;
+}
+
+// Smooth scroll behavior
+html.spa-navigating {
+  scroll-behavior: smooth;
+}
+
+// Prevent body scroll during transitions
+body.spa-transitioning {
+  overflow: hidden;
+}
+
+// Products list specific animations
+.spa-products-list {
+  .s-products-list-filters {
+    animation: spaFiltersFadeIn 0.4s ease-out forwards;
+    animation-delay: 0.2s;
+    opacity: 0;
+  }
+
+  .s-products-list-pagination {
+    animation: spaPaginationFadeIn 0.4s ease-out forwards;
+    animation-delay: 0.5s;
+    opacity: 0;
+  }
+}
+
+@keyframes spaFiltersFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spaPaginationFadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,53 @@
+/*
+  Hero Shop Now Animation
+*/
+.hero-shop-overlay {
+  @apply fixed pointer-events-none z-[9999];
+  width: 0;
+  height: 0;
+  background: white;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &.active {
+    width: 300vw;
+    height: 300vw;
+  }
+}
+[dir='ltr'] .hero-text {
+  font-family: 'monbaiti';
+}
+
+.hero-shop-now-btn {
+  @apply relative inline-block transition-transform duration-300;
+
+  &:hover {
+    @apply scale-110;
+  }
+
+  &:active {
+    @apply scale-95;
+  }
+}
+
+.s-slider-block__title {
+  .s-slider-block__title-right {
+    flex: 1;
+    text-align: center;
+    margin-top: 1rem;
+
+    h2 {
+      @apply text-lg md:text-xl font-medium;
+    }
+  }
+}
+
+salla-products-slider {
+  .s-slider-block__title-left {
+    display: none;
+  }
+  .s-slider-block__title-right {
+    padding: 0;
+  }
+}

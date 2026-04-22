@@ -1,0 +1,17 @@
+{#
+| Variable         | Type       | Description                                                         |
+|------------------|------------|---------------------------------------------------------------------|
+| page             | object     |                                                                     |
+| page.title       | string     | *could be html                                                      |
+| page.slug        | string     | ex: "cat.show"                                                      |
+#}
+    {% extends 'master' %}
+
+    {% block content %}
+        <div class="s-container">
+            <h1>{{ page.title }}</h1>
+            <div class="s-page-content">
+                {{ page.content | raw }}
+            </div>
+        </div>
+    {% endblock %}

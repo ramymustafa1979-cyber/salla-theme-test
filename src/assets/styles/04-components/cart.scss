@@ -1,0 +1,26 @@
+.cart-item:last-of-type {
+  border-bottom: 2px solid #d1d5db;
+}
+salla-button.btn--delete {
+  @apply font-bold text-sm border border-gray-300 rounded-[4px] px-2 py-0.5 text-black hover:bg-gray-100 transition;
+
+  button {
+    color: inherit;
+    background-color: unset;
+    border: unset;
+    padding: unset;
+    &:hover {
+      opacity: unset;
+      color: unset;
+      background-color: unset;
+    }
+  }
+}
+.cart-item salla-product-options {
+  margin-bottom: 12px !important;
+  padding: 0 !important;
+}
+
+.cart-submit-wrap salla-button button {
+  @apply bg-[#E8DBD3] border-[#E8DBD3] text-primary font-bold text-sm hover:opacity-90 py-3 hover:bg-[#E8DBD3];
+}

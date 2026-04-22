@@ -1,0 +1,25 @@
+{#
+| Variable     | Type                  | Description |
+|--------------|-----------------------|-------------|
+| page         | Page                  |             |
+| page.title   | string                |             |
+| page.content | string                |             |
+| page.url     | string                |             |
+| page.slug    | string                |             |
+#}
+{% extends "layouts.master" %}
+{% block content %}
+    <div class="py-3 bg-header-bg lg:bg-[#e8dbd3] flex items-center justify-center gap-3 md:gap-5">
+        <img src="{{ 'images/rose-up.png' | asset }}" alt="" class="h-11 object-contain">
+        <h1 class="text-2xl md:text-3xl font-bold">{{ page.title }}</h1>
+        <img src="{{ 'images/rose-down.png' | asset }}" alt="" class="h-11 object-contain">
+    </div>
+
+    <div class="container">
+        <div class="content content--single-page rounded p-6 lg:p-8 mt-4 lg:mt-12">
+            <div class="content-entry">
+                {{ page.content|raw }}
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,164 @@
+{#
+| Variable                   | Type        | Description                                                          |
+|----------------------------|-------------|----------------------------------------------------------------------|
+| page                       | object      |                                                                      |
+| page.title                 | string      | *could be html                                                       |
+| page.slug                  | string      | ex: "cat.show"                                                       |
+| category                   | ?Category   |                                                                      |
+| category.name              | string      |                                                                      |
+| category.url               | string      |                                                                      |
+| category.sub_categories    | ?Category[] |                                                                      |
+| category.image             | ?string     |                                                                      |
+| filters                    | bool        | is filters allowed here or not                                       |
+| sort_options[]             | SortList[]  |                                                                      |
+| sort_options[].id          | string      | ourSuggest, bestSell, topRated, priceFromTopToLow, priceFromLowToTop |
+| sort_options[].name        | string      |                                                                      |
+| sort_options[].is_selected | bool        | Is current page sorted by it                                         |
+| search_query               | ?string     |                                                                      |
+#}
+{% extends "layouts.master" %}
+{% block content %}
+	<div class="pt-1 pb-3 bg-header-bg lg:bg-[#e8dbd3]">
+		<div class="flex items-center justify-center gap-2 md:gap-5 container">
+			<img src="{{ 'images/rose-up.png' | asset }}" alt="" class="h-9 sm:h-11 object-contain">
+            <p class="text-2xl md:text-3xl text-center font-normal whitespace-nowrap cat-title">{{ page.title|striptags|trim|lower|title }}</p>
+			<img src="{{ 'images/rose-down.png' | asset }}" alt="" class="h-9 sm:h-11 object-contain">
+		</div>
+	</div>
+
+    {% set page_descriptions = [
+        {
+            title_en: 'candle',
+            title_ar: 'الشموع',
+            desc_ar: 'شموع شابي لو غير معطرة. جميع التصاميم منفّذة يدوياً على الشموع. تتوفر الشموع خلال(20 أيام) عند نفاذ الكمية.',
+            desc_en: 'Shabby Lou candles are unscented. All designs are applied manually on the candles.
+Candles will be available within 20 days after stock runs out.'
+        },
+        {
+            title_en: 'candle cups',
+            title_ar: 'حامل الشموع',
+            desc_ar: 'جميع التصاميم تُطبَّق يدويًا على حوامل شموع شابي لو. تتوفر حوامل الشموع  خلال(20 أيام) عند نفاذ الكمية.',
+            desc_en: 'Shabby lou candle cups are handmade, all designs are applied manually.
+Candle cups will be available within 20 days after stock runs out.'
+        },
+        {
+            title_en: 'cavases',
+            title_ar: 'اللوحات',
+            desc_ar: 'جميع التصاميم تُطبَّق يدويًا على لوحات شابي لو. تتوفر اللوحات  خلال(20 أيام) عند نفاذ الكمية.',
+            desc_en: 'Shabby lou canvases are handmade, all designs are applied manually.
+Our Canvases will be available within 20 days after stock runs out.'
+        },
+        {
+            title_en: 'artistic stationery',
+            title_ar: 'القرطاسية الفنية',
+            desc_ar: 'القرطاسية الفنية من شابي لو مصنوعة يدويًا ومُنجزة بعناية، حيث يُطبَّق كل تصميم يدويًا بالكامل. تتوفر خلال(20 أيام) عند نفاذ الكمية.',
+            desc_en: 'Shabby lou stationery pieces are handmade and individually crafted,
+with every design applied manually by hand. Restocks are ready within 20 days.'
+        },
+        {
+            title_en: 'mixed media art framed',
+            title_ar: 'مجموعة الوسائط المتعددة',
+            desc_ar: 'مجموعة الوسائط المتعددة مع برواز خشبي من شابي لو مصنوعة يدويًا ومُنجزة بشكل فردي، وجميع التصاميم تُطبَّق يدويًا. تتوفر خلال(20 أيام) عند نفاذ الكمية.',
+            desc_en: 'Shabby lou mixed media art framed pieces are handmade and individually crafted,
+with every design applied manually by hand. Restocks are ready within 20 days.'
+        },
+        {
+            title_en: 'bunch of joy',
+            title_ar: 'بنش اوف جوي',
+            desc_ar: 'تلتقي القطع المعتقة من بانش أوف جوي مع أعمال شابي لو اليدوية لتمنح الدفء، والسحر، وهدايا مليئة بالمشاعر. تتوفر خلال(20 أيام) عند نفاذ الكمية.',
+            desc_en: 'Bunch of joy’s vintage items meet Shabby Lou’s handmade pieces to bring warmth,
+charm, and thoughtful gifts. Restocks are ready within 20 days.'
+        },
+        {
+            title_en: 'concept box',
+            title_ar: 'ثيم بوكس',
+            desc_ar: '
+ثيم بوكس من شابي لو هو ابتكار مستوحى من الطابع المعتق، مصنوع يدويًا بعناية، ومغلّف بشكل جميل، ومصمَّم ليمنح الدفء والراحة، إضافةً إلى متعة حسّية وبصرية. يتوفر خلال(20 أيام) عند نفاذ الكمية.',
+            desc_en: 'The concept box from Shabby Lou is a vintage-inspired creation, thoughtfully handmade,
+beautifully wrapped, and designed to bring warmth, and coziness,
+in addition to a sensory and visual delight. Restocks are ready within 20 days.'
+        },
+        {
+            title_en: 'dar zahr soaps',
+            title_ar: 'صابون دار زهر',
+            desc_ar: 'دار زهر، علامة تُعنى بالصابون المصنع بعناية وحب، محضّر يدويًا من مكوّنات طبيعية خام، خالية من المواد الكيميائية القاسية، وغنية بما ينفع البشرة ويغذّيها. كل قطعة صابون مستوحاة من إرثنا المحلّي، وعبق المكونات الطبيعية التي هي جزء من ذاكرتنا، موقظة الذكريات والتقاليد التي تمنح شعورا بدفء البيت. نؤمن بالعودة الى الطبيعة، وتبنّي العافية من خلال مكونات بسيطة و نقية، وإختيار اسلوبا صحيا للعناية ببشرتنا، مستوحى من الماضي، صنع لليوم.',
+            desc_en: '"Dar Zahr" (House of Flower / Home of Bloom). A collection dedicated to share soaps that are lovingly handcrafted using raw,
+natural ingredients, free from harsh chemicals and full of skin-loving benefits. Each bar is inspired by our regional heritage and
+nostalgic scents, evoking memories and traditions that feel like home. We believe in returning to nature and embracing wellness through simple, honest ingredients, choosing a healthier way to care for your skin, inspired by the past, made for today.'
+        }
+    ] %}
+    
+    {% set current_page_title = page.title|striptags|lower|trim %}
+    {% set page_description = null %}
+    
+    {% for desc in page_descriptions %}
+        {% if (desc.title_en and current_page_title matches '/' ~ desc.title_en ~ '/i')
+            or (desc.title_ar and current_page_title matches '/' ~ desc.title_ar ~ '/i') %}
+            
+            {% set page_description = user.language_code == 'ar' ? desc.desc_ar : desc.desc_en %}
+        {% endif %}
+    {% endfor %}
+    
+    {% if page_description %}
+        <div class="container mx-auto px-2.5 ms:px-5 mt-6">
+            <div class="max-w-3xl mx-auto text-center">
+                <p class="text-gray-600 text-sm md:text-base leading-relaxed">{{ page_description }}</p>
+            </div>
+        </div>
+    {% endif %}
+
+    <div class="container px-2.5 ms:px-5 mb-10 mt-6">
+        {% hook 'product:index.items.start' %}
+        <div class="flex min-h-screen">
+            <salla-products-list class="flex-1 min-w-0 overflow-auto"
+                source="{{ page.slug }}"
+                source-value="{{ page.id }}">
+			</salla-products-list>
+        </div>
+        {% hook 'product:index.items.end' %}
+    </div>
+
+
+    {% if store.settings.category.testimonial_enabled %}
+        {% component 'home.testimonials' %}
+    {% endif %}
+{% endblock %}
+
+{% block scripts %}
+    <script defer src="{{ 'product.js' | asset }}"></script>
+
+    <script>
+        function injectEmptyProductsDesign(designHTML, retries = 10) {
+            const emptyWrapper = document.querySelector('salla-products-list .s-products-list-placeholder');
+
+            if (emptyWrapper) {
+                emptyWrapper.innerHTML = designHTML;
+                return;
+            }
+
+            if (retries <= 0) {
+                console.warn('emptyProducts wrapper not found after max retries');
+                return;
+            }
+
+            setTimeout(() => {
+                injectEmptyProductsDesign(designHTML, retries - 1);
+            }, 500);
+        }
+
+        injectEmptyProductsDesign(`
+            <div class="custom-empty-products-wrapper container">
+                
+                ${Array(4).fill(`
+                <div class="custom-empty-products">
+                    <div class="custom-empty-products__content">
+                    <div class="custom-empty-products__title">Artwork in Process</div>
+                    <div class="custom-empty-products__subtitle">Product will be available soon</div>
+                    </div>
+                </div>
+                `).join('')}
+
+            </div>
+        `);
+    </script>
+{% endblock %}
